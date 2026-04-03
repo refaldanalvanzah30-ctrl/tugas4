@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Lampu Nyala Mati</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+        img {
+            width: 150px;
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Kontrol Lampu</h2>
+
+    <!-- Gambar awal -->
+    <img id="lampu" src="gambar/lampu off.jpg" alt="Lampu">
+
+    <br>
+
+    <!-- Tombol -->
+    <button onclick="nyala()">Nyala</button>
+    <button onclick="mati()">Mati</button>
+
+    <script>
+        function nyala() {
+            document.getElementById("lampu").src = "gambar/lampu on.jpg";
+        }
+
+        function mati() {
+            document.getElementById("lampu").src = "gambar/lampu off.jpg";
+        }
+    </script>
+
+</body>
+</html>

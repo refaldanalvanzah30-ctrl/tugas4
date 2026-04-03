@@ -1,0 +1,100 @@
+<h2 id = "tanggal"> </h2>
+	<script>
+		//Get fungsi date dari sistem
+	   const date = new Date();
+	   document.getElementById("tanggal").innerHTML = 
+	      "Tanggal Hari ini : " + date;
+	</script>
+
+<h1 id="satu" style="text-align: center;"></h1>
+
+<script>
+    document.getElementById('satu').innerHTML = "Form Input Data Mahasiswa";
+</script>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Mahasiswa</title>
+</head>
+<body>
+
+<h2 style="text-align:center;">Form Input Data Mahasiswa</h2>
+
+<table border="1" width="100%">
+<tr>
+    <td>NIM:</td>
+    <td><input type="text" id="nim"></td>
+</tr>
+<tr>
+    <td>Nama:</td>
+    <td><input type="text" id="nama"></td>
+</tr>
+<tr>
+    <td>Kelas:</td>
+    <td><input type="text" id="kelas"></td>
+</tr>
+<tr>
+    <td>Gender:</td>
+    <td>
+        <input type="radio" name="gender" value="Laki-laki"> Laki-laki
+        <input type="radio" name="gender" value="Perempuan"> Perempuan
+    </td>
+</tr>
+<tr>
+    <td>Peminatan:</td>
+    <td>
+        <select id="peminatan">
+			<option selected disabled>Pilih Peminatan</option>
+            <option>Data Sains</option>
+            <option>Software</option>
+        </select>
+    </td>
+</tr>
+</table>
+
+<br>
+<center>
+<button onclick="tambahData()">Kirim</button>
+</center>
+
+<br>
+
+<table border="1" width="100%" id="tabelData">
+<tr>
+    <th>NIM</th>
+    <th>Nama</th>
+    <th>Kelas</th>
+    <th>Gender</th>
+    <th>Peminatan</th>
+</tr>
+</table>
+
+<script>
+function tambahData() {
+    let nim = document.getElementById("nim").value;
+    let nama = document.getElementById("nama").value;
+    let kelas = document.getElementById("kelas").value;
+    let peminatan = document.getElementById("peminatan").value;
+
+    let gender = "";
+    let radios = document.getElementsByName("gender");
+    for (let i = 0; i < radios.length; i++) {
+        if (radios[i].checked) {
+            gender = radios[i].value;
+        }
+    }
+
+    let tabel = document.getElementById("tabelData");
+    let row = tabel.insertRow();
+
+    row.insertCell(0).innerHTML = nim;
+    row.insertCell(1).innerHTML = nama;
+    row.insertCell(2).innerHTML = kelas;
+    row.insertCell(3).innerHTML = gender;
+    row.insertCell(4).innerHTML = peminatan;
+}
+</script>
+
+</body>
+</html>
